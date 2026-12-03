@@ -1,5 +1,6 @@
 import io.AccountFileReader;
 import io.TransactionFileReader;
+import lab7.Lab7TransactionReport;
 import model.Account;
 import model.Transaction;
 import storage.Storage;
@@ -11,6 +12,15 @@ import java.util.List;
 
 public class Main {
     public static void main(String[] args) throws IOException {
+        if (args.length > 0) {
+            if (args.length != 2) {
+                throw new IllegalArgumentException(
+                        "Використання: Main <шлях-до-файлу> <id-для-пошуку>");
+            }
+            Lab7TransactionReport.run(args[0], args[1]);
+            return;
+        }
+
         AccountFileReader accountReader = new AccountFileReader();
         TransactionFileReader transactionFileReader = new TransactionFileReader();
 

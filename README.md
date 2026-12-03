@@ -13,6 +13,20 @@ A Java Maven project demonstrating a type-safe generic in-memory store for two f
 - Sorts accounts by balance and transactions by amount without changing either model.
 - Uses `BigDecimal` for monetary values and `LocalDate` for transaction dates.
 
+## Laboratory 7: transaction analytics with Stream API
+
+The variant 4 command-line report reads a semicolon-delimited UTF-8 file and a transaction ID to search for. It removes exact duplicate records, prints transaction counts and total amounts by alphabetically sorted category, lists the five highest amounts (ties are ordered by transaction ID), and reports either the matching transaction or `не знайдено`.
+
+Run it from the project root after compiling with Maven:
+
+```bash
+mvn package
+java -cp target/classes Main src/main/resources/data/v4_transactions_lab7.txt TX-650025
+java -cp target/classes Main src/main/resources/data/v4_transactions_lab7.txt TX-000000
+```
+
+The two sample commands demonstrate a key present in the dataset and a missing key. The original Generic Record Store demo still runs when `Main` is started without arguments.
+
 ## Project layout
 
 ```text
