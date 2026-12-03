@@ -93,5 +93,7 @@ public class Main {
             iteratedAccounts++;
         }
         System.out.println("Перебрано рахунків: " + iteratedAccounts);
+
+        FunctionalStyleDemo.run();
     }
 }
